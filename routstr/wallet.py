@@ -2048,7 +2048,6 @@ async def _payout_mint_and_unit(mint_url: str, unit: str) -> None:
         if sum(proof.amount for proof in proofs) <= min_amount:
             return
         proofs = await slow_filter_spend_proofs(proofs, wallet)
-        await asyncio.sleep(5)
     except Exception as e:
         logger.error(
             f"Error sending payout: {type(e).__name__}",
@@ -2057,8 +2056,8 @@ async def _payout_mint_and_unit(mint_url: str, unit: str) -> None:
         return
 
     # Read liabilities and the other wallets' proofs after this wallet's proofs
-    # snapshot and settle delay, while the wallet operation guard excludes
-    # concurrent proof mutation and crediting.
+    # snapshot, while the wallet operation guard excludes concurrent proof
+    # mutation and crediting.
     try:
         available_balance = await _owner_balance_for_mint_and_unit(
             mint_url, unit, sum(proof.amount for proof in proofs)

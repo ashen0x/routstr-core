@@ -71,8 +71,7 @@ def _one_cycle_sleep() -> Callable[[float], Coroutine[Any, Any, None]]:
     """Return an async sleep stub that lets exactly one payout cycle run.
 
     The top-of-loop sleep uses the sentinel interval; the second time it is
-    seen (start of the second cycle) we raise to break out. The inner
-    ``asyncio.sleep(5)`` pass-through is ignored.
+    seen (start of the second cycle) we raise to break out.
     """
     seen = {"interval": 0}
 
